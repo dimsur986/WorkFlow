@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>UMKM Growth Studio — Plan • Create • Grow</title>
+<title>UMKM & Faceless Growth Studio — Plan • Create • Grow</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -234,6 +234,8 @@ tailwind.config = {
         <button type="button" data-preset="fnb" class="chip bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800">🍜 Kuliner</button>
         <button type="button" data-preset="clinic" class="chip bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200/80 dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-800">✨ Klinik</button>
         <button type="button" data-preset="service" class="chip bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200/80 dark:bg-sky-950/60 dark:text-sky-200 dark:border-sky-800">🛠️ Jasa</button>
+        <button type="button" data-preset="faceless_us" class="chip bg-purple-50 hover:bg-purple-100 text-purple-900 border border-purple-200/80 dark:bg-purple-950/60 dark:text-purple-200 dark:border-purple-800">🎬 Faceless US</button>
+        <button type="button" data-preset="affiliate_batch" class="chip bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200/80 dark:bg-rose-950/60 dark:text-rose-200 dark:border-rose-800">🛍️ Affiliate Batch</button>
       </div>
     </div>
 
@@ -416,6 +418,34 @@ tailwind.config = {
       </div>
     </div>
 
+    <!-- Batch Queue & Slot Scheduler + Winner Filter Bar -->
+    <div class="app-card !p-4 space-y-3 border-violet-200/80 dark:border-indigo-900/70">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">⏱️ Batch Queue &amp; Slot Scheduler + Winner Tracker</h3>
+          <p class="text-[11px] text-slate-500">Atur antrean upload berkala (tiap 3–4 jam) &amp; tandai konten pemenang (Scale/Kill)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="btnAutoSlotBatch" class="chip bg-violet-100 hover:bg-violet-200 text-violet-800 dark:bg-violet-950 dark:text-violet-300">⚡ Bagi Slot 3–4 Jam</button>
+          <button type="button" id="btnFilterWinners" class="chip bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">🏆 Filter Winner (Scale)</button>
+        </div>
+      </div>
+      <div id="winnerSummaryStrip" class="grid grid-cols-3 gap-2 text-center">
+        <div class="p-2 rounded-2xl bg-slate-50 dark:bg-studio-bgDark border border-slate-200/70 dark:border-studio-borderDark">
+          <div class="text-[10px] font-bold text-slate-400">ANTREAN BATCH</div>
+          <div id="statBatchQueued" class="text-sm font-extrabold text-slate-800 dark:text-white">0</div>
+        </div>
+        <div class="p-2 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60">
+          <div class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">WINNER (SCALE)</div>
+          <div id="statWinnerScale" class="text-sm font-extrabold text-emerald-700 dark:text-emerald-300">0</div>
+        </div>
+        <div class="p-2 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-800/60">
+          <div class="text-[10px] font-bold text-rose-600 dark:text-rose-400">STOP / REVISI HOOK</div>
+          <div id="statKillStop" class="text-sm font-extrabold text-rose-700 dark:text-rose-300">0</div>
+        </div>
+      </div>
+    </div>
+
     <!-- Konten Mendatang / Daftar Produksi -->
     <div class="app-card space-y-3.5">
       <div class="flex items-center justify-between gap-2">
@@ -558,6 +588,34 @@ tailwind.config = {
           <p class="text-[11px] text-slate-400">Jika endpoint custom diisi, request POST dikirim langsung ke URL tersebut tanpa wajib API Key di browser.</p>
         </div>
       </details>
+    </div>
+
+    <!-- Hook Matrix & 24-Video Batch Planner Card (Faceless & Affiliate) -->
+    <div class="app-card space-y-3 border-violet-200/80 dark:border-indigo-900/70">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">⚡ Hook Matrix &amp; Batch Queue (Faceless / Affiliate)</h3>
+          <p class="text-[11px] text-slate-500">1 masalah spesifik × beberapa hook 3 detik + JSON adegan ke kalender</p>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-violet-100 text-violet-700 dark:bg-violet-950 dark:text-violet-300">Micro-Testing</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div>
+          <label class="lbl text-[11px]" for="matrixProductIssue">1 Produk / Cerita + 1 Masalah Spesifik</label>
+          <input id="matrixProductIssue" class="inp !text-xs" placeholder="Contoh: Lampu nyala, cicak nongkrong di toren">
+        </div>
+        <div>
+          <label class="lbl text-[11px]" for="matrixMarketMode">Target &amp; Alur</label>
+          <select id="matrixMarketMode" class="inp !text-xs">
+            <option value="US_FACELESS">US / Tier-1 Faceless (JSON + Flow)</option>
+            <option value="TT_AFFILIATE">TikTok Affiliate (Hook 3s + Keranjang)</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="btnGenerateHookMatrix" class="btn-soft !py-2 !px-3 !text-xs">🧩 Generate 4 Variasi ke Kalender</button>
+        <button type="button" id="btnCopySceneJsonBatch" class="btn-soft !py-2 !px-3 !text-xs">📋 Salin JSON Adegan</button>
+      </div>
     </div>
 
     <!-- Primary CTA & Full Prompt Drawer Trigger -->
@@ -1022,6 +1080,59 @@ tailwind.config = {
         <textarea id="itemNote" rows="2" class="inp" placeholder="Shot close-up produk + teks layar + CTA WA/DM"></textarea>
       </div>
 
+      <div class="p-3.5 rounded-2xl bg-violet-50/60 dark:bg-violet-950/30 border border-violet-200/70 dark:border-violet-800/60 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="lbl !mb-0 text-violet-800 dark:text-violet-300">🎬 Mode Faceless AI &amp; Affiliate</span>
+          <button type="button" id="btnGenSceneJson" class="text-xs font-bold text-violet-700 dark:text-violet-300 hover:underline cursor-pointer">🧩 Buat Blok JSON Adegan</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="lbl text-[11px]" for="itemVisualTool">Generator / Footage</label>
+            <select id="itemVisualTool" class="inp !text-xs">
+              <option>Google Flow (AI Video)</option>
+              <option>Muse AI (VO + Script)</option>
+              <option>Higgsfield (AI Twin / UGC)</option>
+              <option>Original / Stok Lisensi</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl text-[11px]" for="itemAffiliateTag">Produk / Komisi / Target</label>
+            <input id="itemAffiliateTag" class="inp !text-xs" placeholder="Komisi 12% / Niche Caveman">
+          </div>
+          <div>
+            <label class="lbl text-[11px]" for="itemBatchSlot">Jadwal / Batch Slot</label>
+            <input id="itemBatchSlot" class="inp !text-xs" placeholder="Batch 1 (Tiap 3–4 jam)">
+          </div>
+        </div>
+        <div>
+          <label class="lbl text-[11px]" for="itemSceneJson">Struktur JSON Adegan / Voiceover Prompt</label>
+          <textarea id="itemSceneJson" rows="3" class="inp !text-xs font-mono" placeholder='{"scene":1,"duration_sec":7,"vo_en":"...","visual_prompt":"..."}'></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 border-t border-violet-200/60 dark:border-violet-800/50">
+          <div>
+            <label class="lbl text-[11px]" for="itemBatchStatus">Status Produksi Batch</label>
+            <select id="itemBatchStatus" class="inp !text-xs">
+              <option value="Draft Skrip">1. Draft Skrip</option>
+              <option value="Render AI / Edit">2. Render AI / Edit</option>
+              <option value="Antrean Upload">3. Antrean Upload</option>
+              <option value="Tayang">4. Tayang</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl text-[11px]" for="itemPerfMetric">Metrik Aktual (Views / Retensi / Komisi)</label>
+            <input id="itemPerfMetric" class="inp !text-xs" placeholder="Contoh: 48K views • 42% 3s • Rp180rb">
+          </div>
+          <div>
+            <label class="lbl text-[11px]" for="itemVerdict">Keputusan Winner Tracker</label>
+            <select id="itemVerdict" class="inp !text-xs">
+              <option value="Testing">⏳ Testing</option>
+              <option value="Scale">🏆 Winner (Scale Hook)</option>
+              <option value="Kill">🛑 Stop / Ganti Hook</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
           <label class="lbl" for="itemAudio">Tipe Audio / Sound</label>
@@ -1387,6 +1498,74 @@ const NICHE_PRESETS = {
       { type: CS_TYPES[0], trigger: 'Tanya estimasi sebelum lihat kondisi', reply: 'Halo Kak! Layanan mulai Rp95.000, estimasi pastinya menyesuaikan kondisi supaya tak ada biaya membengkak.\n\nBoleh kirim foto/video singkatnya?' },
       { type: CS_TYPES[2], trigger: 'Minta jadwal kunjungan cepat', reply: 'Bisa Kak. Kirim nama, area, dan jadwal yang diinginkan—admin cek tim tercepat.' }
     ])
+  },
+  faceless_us: {
+    label: 'Faceless US (JSON + Flow)',
+    clientName: 'Wild & Ancient Chronicles US',
+    businessNiche: 'Faceless Storytelling (Caveman Survival & Rare Wildlife)',
+    retainerFee: '0',
+    monthlyTargetPosts: '30',
+    mainProduct: 'FB Content Monetization (US/UK/CA CPM) & Digital Survival Guide',
+    targetAudience: 'US/UK/Canada viewers, high retention on survival tension & rare nature',
+    conversionChannel: 'Facebook Reels / Short Video -> Bio / Digital Guide',
+    monthlyGoal: 'Konsistensi visual JSON + Google Flow & retensi 3 detik pertama',
+    swipeFile: '',
+    liveProduct: 'Survival & Rare Wildlife Short Series',
+    livePromo: 'Episode Series + Checklist',
+    liveDuration: '30 min',
+    contentItems: [
+      mk('Batch 1 • Hook 0-3s', 'Hook & Masalah', 'Short Video (TikTok/Reels)', 'Storytime / Narrative Hook', 'TOFU - Awareness', 'In a freezing valley, one dying ember meant the difference between dawn and frostbite.', '7-sec opening shot + cold mist + spark glow + VO tegas.', true, {
+        date: todayISO(),
+        visualTool: 'Google Flow (AI Video)',
+        affiliateTag: 'US/UK/CA CPM • Caveman Survival',
+        batchSlot: 'Slot 1 (06:00 WIB)',
+        sceneJson: JSON.stringify({ scene: 1, duration_sec: 7, aspect_ratio: '9:16', vo_en: 'In a freezing valley, one dying ember meant the difference between dawn and frostbite.', visual_prompt: 'Close-up prehistoric survivalist crouching beside a tiny glowing ember in dry moss at dusk, visible breath mist, pine forest, cinematic realistic film grain.' })
+      }),
+      mk('Batch 1 • Escalation', 'Proses & BTS', 'Short Video (TikTok/Reels)', 'POV / Relatable', 'MOFU - Consideration', 'Wolves stepped out of the tree line just as the fire started to fade.', 'Mid-to-wide ridge shot + tension build + pine needle flare.', false, {
+        date: todayISO(),
+        visualTool: 'Google Flow (AI Video)',
+        affiliateTag: 'US/UK/CA CPM • Survival Tension',
+        batchSlot: 'Slot 2 (12:00 WIB)',
+        sceneJson: JSON.stringify({ scene: 2, duration_sec: 8, aspect_ratio: '9:16', vo_en: 'Wolves stepped out of the tree line just as the fire started to fade.', visual_prompt: 'Three grey wolves emerging from misty pine trees along a snowy ridge at night, survivalist feeding dry pine needles to flare orange flames.' })
+      })
+    ],
+    csTemplates: [
+      { type: CS_TYPES[3], trigger: 'Tanya tools & alur JSON ke Google Flow', reply: 'Alur utama: LLM meracik JSON per adegan (durasi, kamera, pencahayaan, visual_prompt) lalu di-render di Google Flow dengan style_lock yang konsisten.' }
+    ]
+  },
+  affiliate_batch: {
+    label: 'Affiliate Batch (24/Hari System)',
+    clientName: 'Home & Utility Micro-Testing Lab',
+    businessNiche: 'TikTok Affiliate • 1 Produk = 1 Masalah Spesifik',
+    retainerFee: '0',
+    monthlyTargetPosts: '120',
+    mainProduct: 'Produk Rumah Tangga & Anti-Hama / Utilitas Harian (Komisi Affiliate)',
+    targetAudience: 'Pembeli impulsif yang mencari solusi masalah spesifik cepat',
+    conversionChannel: 'TikTok Short Video -> Keranjang Kuning',
+    monthlyGoal: 'Uji cepat variasi hook 3 detik & batch render terjadwal 3-4 jam sekali',
+    swipeFile: '',
+    liveProduct: 'Top Problem-Solver Items',
+    livePromo: 'Bundle Keranjang Kuning',
+    liveDuration: '45 min',
+    contentItems: [
+      mk('Batch A • 07:00', 'Hook & Masalah', 'Short Video (TikTok/Reels)', 'POV / Relatable', 'TOFU - Awareness', 'Lampu nyala, cicak nongkrong di toren—ini cara beresinnya tanpa ribet.', 'Hook 3 detik di Muse AI + footage produk original + CTA cek keranjang.', true, {
+        date: todayISO(),
+        visualTool: 'Muse AI (VO + Script)',
+        affiliateTag: '1 Masalah = 1 Produk • Keranjang',
+        batchSlot: 'Jadwal 3–4 Jam (07:00)',
+        sceneJson: JSON.stringify({ hook_3s: 'Lampu nyala, cicak nongkrong di toren...', footage: 'Original product close-up + action', cta: 'Cek detail & varian di keranjang kuning' })
+      }),
+      mk('Batch B • 11:00', 'Bukti & UGC', 'Short Video (TikTok/Reels)', 'Before - After', 'MOFU - Consideration', 'Masalah yang sama bikin kesel tiap malam—lihat bedanya setelah dipasang.', 'Bandingkan kondisi sebelum vs pemakaian produk + CTA jelas.', false, {
+        date: todayISO(),
+        visualTool: 'Original / Stok Lisensi',
+        affiliateTag: '1 Masalah = 1 Produk • Keranjang',
+        batchSlot: 'Jadwal 3–4 Jam (11:00)',
+        sceneJson: JSON.stringify({ hook_3s: 'Masalah yang sama bikin kesel tiap malam...', footage: 'Before-after + usage proof', cta: 'Ambil promonya di keranjang sekarang' })
+      })
+    ],
+    csTemplates: [
+      { type: CS_TYPES[2], trigger: 'CTA Keranjang Kuning (Non-agresif)', reply: 'Detail ukuran, cara pasang, dan promo aktif sudah tertera di keranjang kuning—klik ikon keranjang di bawah sebelum stok varian habis.' }
+    ]
   }
 };
 
@@ -1428,6 +1607,7 @@ let calMonthDate = new Date();
 let calDisplayMode = 'month'; // 'month' | 'week' | 'list'
 let selectedDateFilter = '';
 let activeFunnelFilter = 'ALL';
+let winnerOnlyFilter = false;
 let searchQuery = '';
 let csSearchQuery = '';
 let activeGenTab = 'Hook';
@@ -1472,6 +1652,13 @@ function normItem(i, idx = 0) {
     channels: Array.isArray(i.channels) ? i.channels : CHANNELS.slice(),
     batch: !!i.batch,
     batchRef: String(i.batchRef || ''),
+    visualTool: i.visualTool || 'Google Flow (AI Video)',
+    affiliateTag: i.affiliateTag || '',
+    batchSlot: i.batchSlot || '',
+    sceneJson: i.sceneJson || '',
+    batchStatus: i.batchStatus || (i.done ? 'Tayang' : 'Draft Skrip'),
+    perfMetric: i.perfMetric || '',
+    verdict: i.verdict || 'Testing',
     done: !!i.done
   };
 }
@@ -2366,21 +2553,43 @@ function renderContentCardItem(it, idx) {
   const chLabel = (it.channels && it.channels[0]) || 'TikTok';
   const statusPill = it.done
     ? `<button type="button" data-toggle-idx="${idx}" class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800 cursor-pointer">✓ Siap</button>`
-    : `<button type="button" data-toggle-idx="${idx}" class="px-3 py-1 rounded-full text-[11px] font-bold bg-violet-50 text-violet-700 border border-violet-200 dark:bg-violet-950 dark:text-violet-300 dark:border-violet-800 cursor-pointer">Draft</button>`;
+    : `<button type="button" data-toggle-idx="${idx}" class="px-3 py-1 rounded-full text-[11px] font-bold bg-violet-50 text-violet-700 border border-violet-200 dark:bg-violet-950 dark:text-violet-300 dark:border-violet-800 cursor-pointer">${esc(it.batchStatus || 'Draft')}</button>`;
+
+  const verdictBadge = it.verdict === 'Scale'
+    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">🏆 SCALE</span>`
+    : it.verdict === 'Kill'
+      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300">🛑 STOP</span>`
+      : '';
+
+  const slotInfo = it.batchSlot ? ` • ⏰ ${esc(it.batchSlot)}` : '';
+  const metricInfo = it.perfMetric ? `<div class="text-[11px] font-semibold text-violet-700 dark:text-violet-300 mt-0.5 truncate">📊 ${esc(it.perfMetric)}</div>` : '';
 
   return `
-    <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50/80 dark:bg-studio-bgDark border border-slate-200/70 dark:border-studio-borderDark hover:border-violet-300 transition">
-      <div class="flex items-center gap-3 min-w-0 flex-1">
-        ${getPlatformBadge(it.channels)}
-        <div class="min-w-0 flex-1">
-          <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${esc(it.hook)}</div>
-          <div class="text-[11px] text-slate-500 mt-0.5 truncate">${esc(formatReadableDate(it.date))} • ${esc(chLabel)} • ${esc(it.funnel.split(' ')[0])}</div>
+    <div class="p-3 rounded-2xl bg-slate-50/80 dark:bg-studio-bgDark border ${it.verdict === 'Scale' ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200/70 dark:border-studio-borderDark'} hover:border-violet-300 transition space-y-2">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0 flex-1">
+          ${getPlatformBadge(it.channels)}
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              ${verdictBadge}
+              <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">${esc(it.hook)}</div>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5 truncate">${esc(formatReadableDate(it.date))}${slotInfo} • ${esc(chLabel)} • ${esc(it.visualTool || 'AI')}</div>
+            ${metricInfo}
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          ${statusPill}
+          <button type="button" data-edit-content="${idx}" class="p-1.5 rounded-lg text-slate-400 hover:text-violet-600 cursor-pointer" title="Edit & Metrik">✏️</button>
+          <button type="button" data-del-content="${idx}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 cursor-pointer" title="Hapus">🗑️</button>
         </div>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        ${statusPill}
-        <button type="button" data-edit-content="${idx}" class="p-1.5 rounded-lg text-slate-400 hover:text-violet-600 cursor-pointer" title="Edit">✏️</button>
-        <button type="button" data-del-content="${idx}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 cursor-pointer" title="Hapus">🗑️</button>
+      <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-slate-200/60 dark:border-studio-borderDark text-[11px]">
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-verdict-idx="${idx}" data-verdict-val="Scale" class="px-2 py-0.5 rounded-lg font-bold cursor-pointer ${it.verdict === 'Scale' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'}">🏆 Winner (Scale)</button>
+          <button type="button" data-verdict-idx="${idx}" data-verdict-val="Kill" class="px-2 py-0.5 rounded-lg font-bold cursor-pointer ${it.verdict === 'Kill' ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'}">🛑 Stop</button>
+        </div>
+        <button type="button" data-scale-clone="${idx}" class="font-bold text-violet-600 dark:text-violet-400 hover:underline cursor-pointer">⚡ Gandakan Variasi Hook</button>
       </div>
     </div>
   `;
@@ -2475,6 +2684,7 @@ function getFilteredContent() {
       if (activeFunnelFilter === 'BOFU' && !item.funnel.startsWith('BOFU')) return false;
       if (activeFunnelFilter === 'READY' && !item.done) return false;
       if (activeFunnelFilter === 'DRAFT' && item.done) return false;
+      if (winnerOnlyFilter && item.verdict !== 'Scale') return false;
       if (!q) return true;
       const hay = [item.week, item.pillar, item.format, item.angle, item.hook, item.note, item.channels.join(' ')].join(' ').toLowerCase();
       return hay.includes(q);
@@ -2519,6 +2729,13 @@ function renderAll() {
       </div>`;
   } else {
     homeList.innerHTML = s.contentItems.slice(0, 3).map((it, idx) => renderContentCardItem(it, idx)).join('');
+  }
+
+  // Update Winner Tracker & Batch Queue counters
+  if ($('statBatchQueued')) {
+    $('statBatchQueued').textContent = String(s.contentItems.filter(i => !i.done).length);
+    $('statWinnerScale').textContent = String(s.contentItems.filter(i => i.verdict === 'Scale').length);
+    $('statKillStop').textContent = String(s.contentItems.filter(i => i.verdict === 'Kill').length);
   }
 
   // Calendar Grid & Filtered List
@@ -2603,6 +2820,13 @@ function openContentModal(editIdx = null) {
     $('itemHookAltB').value = it.hookAltB;
     $('itemHookAltC').value = it.hookAltC;
     $('itemNote').value = it.note;
+    $('itemVisualTool').value = it.visualTool || 'Google Flow (AI Video)';
+    $('itemAffiliateTag').value = it.affiliateTag || '';
+    $('itemBatchSlot').value = it.batchSlot || '';
+    $('itemSceneJson').value = it.sceneJson || '';
+    $('itemBatchStatus').value = it.batchStatus || (it.done ? 'Tayang' : 'Draft Skrip');
+    $('itemPerfMetric').value = it.perfMetric || '';
+    $('itemVerdict').value = it.verdict || 'Testing';
     $('itemTargetKPI').value = it.targetKPI;
     $('itemPostTime').value = it.postTime || '11:30–13:00 (Lunch)';
     document.querySelectorAll('#itemChannels input').forEach(cb => {
@@ -2617,6 +2841,13 @@ function openContentModal(editIdx = null) {
     $('itemHookAltB').value = '';
     $('itemHookAltC').value = '';
     $('itemNote').value = '';
+    $('itemVisualTool').value = 'Google Flow (AI Video)';
+    $('itemAffiliateTag').value = '';
+    $('itemBatchSlot').value = '';
+    $('itemSceneJson').value = '';
+    $('itemBatchStatus').value = 'Draft Skrip';
+    $('itemPerfMetric').value = '';
+    $('itemVerdict').value = 'Testing';
     $('itemTargetKPI').value = '';
     document.querySelectorAll('#itemChannels input').forEach(cb => { cb.checked = true; });
   }
@@ -2976,8 +3207,67 @@ document.addEventListener('DOMContentLoaded', () => {
       state.contentItems.splice(Number(del.dataset.delContent), 1);
       renderAll();
       showBanner('Konten dihapus.');
+      return;
+    }
+    const vBtn = e.target.closest('[data-verdict-idx]');
+    if (vBtn) {
+      const idx = Number(vBtn.dataset.verdictIdx);
+      const val = vBtn.dataset.verdictVal;
+      if (state.contentItems[idx]) {
+        state.contentItems[idx].verdict = state.contentItems[idx].verdict === val ? 'Testing' : val;
+        renderAll();
+        showBanner(`Status ditandai: ${state.contentItems[idx].verdict}`);
+      }
+      return;
+    }
+    const scBtn = e.target.closest('[data-scale-clone]');
+    if (scBtn) {
+      const idx = Number(scBtn.dataset.scaleClone);
+      const orig = state.contentItems[idx];
+      if (orig) {
+        const altHooks = [
+          `[Variasi Hook A] ${orig.hook}`,
+          `[Variasi Hook B - Bukti Cepat] ${orig.hook}`
+        ];
+        altHooks.forEach((nh, k) => {
+          state.contentItems.unshift(normItem({
+            ...orig,
+            hook: nh,
+            verdict: 'Testing',
+            done: false,
+            batchStatus: 'Draft Skrip',
+            batchSlot: `Scale Slot #${k + 1}`,
+            perfMetric: ''
+          }));
+        });
+        renderAll();
+        showBanner('2 variasi hook lanjutan dibuat dari konten pemenang!');
+      }
     }
   };
+
+  $('btnAutoSlotBatch')?.addEventListener('click', () => {
+    const slots = ['06:00 WIB', '09:30 WIB', '13:00 WIB', '16:30 WIB', '20:00 WIB', '23:30 WIB'];
+    let count = 0;
+    state.contentItems.forEach((it, idx) => {
+      if (!it.done) {
+        it.batchSlot = `Batch Slot • ${slots[count % slots.length]}`;
+        it.batchStatus = 'Antrean Upload';
+        count++;
+      }
+    });
+    renderAll();
+    showBanner(`${count} draf dijadwalkan otomatis ke slot interval 3–4 jam.`);
+  });
+
+  $('btnFilterWinners')?.addEventListener('click', () => {
+    winnerOnlyFilter = !winnerOnlyFilter;
+    const btn = $('btnFilterWinners');
+    btn.className = winnerOnlyFilter
+      ? 'chip bg-emerald-600 text-white'
+      : 'chip bg-emerald-100 hover:bg-emerald-200 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+    renderAll();
+  });
   $('homeUpcomingList').addEventListener('click', handleContentClick);
   $('calendarContentList').addEventListener('click', handleContentClick);
 
@@ -3018,6 +3308,13 @@ document.addEventListener('DOMContentLoaded', () => {
       hookAltB: $('itemHookAltB').value.trim(),
       hookAltC: $('itemHookAltC').value.trim(),
       note: $('itemNote').value.trim(),
+      visualTool: $('itemVisualTool').value,
+      affiliateTag: $('itemAffiliateTag').value.trim(),
+      batchSlot: $('itemBatchSlot').value.trim(),
+      sceneJson: $('itemSceneJson').value.trim(),
+      batchStatus: $('itemBatchStatus').value,
+      perfMetric: $('itemPerfMetric').value.trim(),
+      verdict: $('itemVerdict').value,
       targetKPI: $('itemTargetKPI').value.trim(),
       postTime: $('itemPostTime').value,
       channels: [...document.querySelectorAll('#itemChannels input:checked')].map(c => c.value),
@@ -3293,6 +3590,89 @@ document.addEventListener('DOMContentLoaded', () => {
     renderAll();
     closeDrawer();
     showBanner('Semua data telah direset.');
+
+  const buildSceneJsonBlock = (hookText, issueText, mode) => {
+    if (mode === 'TT_AFFILIATE') {
+      return JSON.stringify({
+        workflow: '24_video_batch_micro_test',
+        one_product_one_issue: issueText || hookText,
+        hook_3s: hookText,
+        voiceover_engine: 'Muse AI',
+        footage_rule: 'Original / licensed stock only (no raw re-upload)',
+        cta: 'Cek detail produk di keranjang kuning',
+        schedule_interval_hours: '3-4h'
+      }, null, 2);
+    }
+    return JSON.stringify({
+      target_market: 'US_EN',
+      aspect_ratio: '9:16',
+      style_lock: 'cinematic realistic film grain, consistent subject & lighting',
+      scenes: [
+        {
+          scene_number: 1,
+          duration_sec: 7,
+          narration_en: hookText,
+          camera: 'slow push-in close-up',
+          lighting: 'high-contrast atmospheric lighting',
+          visual_prompt: `High-retention opening shot for: ${issueText || hookText}`
+        }
+      ]
+    }, null, 2);
+  };
+
+  $('btnGenSceneJson')?.addEventListener('click', () => {
+    const hookVal = ($('itemHook')?.value || '').trim() || 'Hook 3 detik pembuka';
+    const tagVal = ($('itemAffiliateTag')?.value || '').trim();
+    const mode = tagVal.toLowerCase().includes('affiliate') || tagVal.toLowerCase().includes('keranjang') ? 'TT_AFFILIATE' : 'US_FACELESS';
+    $('itemSceneJson').value = buildSceneJsonBlock(hookVal, tagVal, mode);
+    showBanner('Blok JSON adegan dibuat.');
+  });
+
+  $('btnGenerateHookMatrix')?.addEventListener('click', () => {
+    const issue = ($('matrixProductIssue')?.value || '').trim() || (state.mainProduct || '1 produk = 1 masalah spesifik');
+    const mode = $('matrixMarketMode')?.value || 'US_FACELESS';
+    const isAff = mode === 'TT_AFFILIATE';
+    const hooks = isAff
+      ? [
+          `${issue} — ini cara beresinnya tanpa ribet.`,
+          `Masalah "${issue}" masih sering kejadian? Cek ini.`,
+          `Sebelum beli alternatif lain untuk "${issue}", lihat ini dulu.`,
+          `Solusi praktis "${issue}" siap dicek di keranjang kuning.`
+        ]
+      : [
+          `In a freezing valley, one dying ember meant the difference—${issue}.`,
+          `Nobody talks about what happens next when ${issue} starts at night.`,
+          `Three seconds into the wild: ${issue} changed everything.`,
+          `Surviving the unseen threat: ${issue} under low light.`
+        ];
+
+    hooks.forEach((h, idx) => {
+      state.contentItems.unshift(normItem({
+        date: todayISO(),
+        week: isAff ? `Batch ${idx + 1} • 3-4 Jam` : `Scene Matrix #${idx + 1}`,
+        pillar: idx === 3 ? 'Promo & CTA' : 'Hook & Masalah',
+        format: 'Short Video (TikTok/Reels)',
+        angle: idx === 0 ? 'POV / Relatable' : idx === 1 ? 'Storytime / Narrative Hook' : idx === 2 ? 'Salah Kaprah / Mitos' : 'Aksi Cepat / List',
+        funnel: idx === 3 ? 'BOFU - Conversion' : 'TOFU - Awareness',
+        hook: h,
+        note: isAff ? 'VO Muse AI + footage produk original/lisensi + CTA keranjang.' : 'Prompt JSON -> Google Flow (9:16) + VO bahasa Inggris.',
+        visualTool: isAff ? 'Muse AI (VO + Script)' : 'Google Flow (AI Video)',
+        affiliateTag: isAff ? 'Affiliate Matrix • Keranjang' : 'US/UK/CA Faceless JSON',
+        batchSlot: isAff ? `Tiap 3–4 jam (#${idx + 1})` : `Slot Harian #${idx + 1}`,
+        sceneJson: buildSceneJsonBlock(h, issue, mode),
+        done: false
+      }));
+    });
+    renderAll();
+    showBanner(`4 variasi Hook Matrix ditambahkan ke Kalender (${isAff ? 'Affiliate' : 'Faceless US'}).`);
+    navigateTo('calendar');
+  });
+
+  $('btnCopySceneJsonBatch')?.addEventListener('click', () => {
+    const issue = ($('matrixProductIssue')?.value || '').trim() || (state.mainProduct || '1 produk = 1 masalah spesifik');
+    const mode = $('matrixMarketMode')?.value || 'US_FACELESS';
+    copyText(buildSceneJsonBlock(issue, issue, mode), 'JSON adegan disalin!');
+  });
   });
 });
 </script>
